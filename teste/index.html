@@ -53,7 +53,7 @@ const totalPedido=()=>carrinho.reduce((s,p)=>s+Math.round(p.preco*100),0)/100;
 function abrir(id){$(id).classList.add('open');document.body.classList.add('modal-open');$(id).querySelector('.dialog').scrollTop=0;$(id).querySelector('.close').focus()}
 function fechar(id){$(id).classList.remove('open');if(!document.querySelector('.overlay.open'))document.body.classList.remove('modal-open')}
 produtos.filter(p=>!p.hidden).forEach(p=>{
- const card=document.createElement('button');card.type='button';card.className='product';card.setAttribute('aria-label',Ver detalhes de ${p.name}, ${moeda(p.price)});
+ const card=document.createElement('button');card.type='button';card.className='product';card.setAttribute('aria-label','Ver detalhes de '+p.name+', '+moeda(p.price));
  const img=document.createElement('img');img.src=p.image;img.alt=p.photoOnly?'Foto do hambúrguer':p.name;img.loading='lazy';
  const body=document.createElement('span');body.className='product-body';
  const nome=document.createElement('span');nome.className='product-name';nome.textContent=p.name;
