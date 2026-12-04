@@ -42,10 +42,10 @@ const produtos=[
 {id:19,category:'bebidas',name:'Água Crystal com Gás',price:5,image:'/bravaro/imagens/agua-crystal-com-gas-800.jpg.jpeg',description:'Água mineral Crystal com gás, garrafa de 500 ml.'},
 {id:20,category:'lanches',name:'Bravaro Burger',price:19.9,image:'/bravaro/imagens/bravaro-burger.jpg',description:'Pão brioche tostado, maionese verde da casa, hambúrguer artesanal de 170 g e duas fatias de mussarela.',hidden:true},
 {id:21,category:'individuais',name:'Combo Bravaro Burger',price:32.9,image:'/bravaro/imagens/combo-bravaro-burger.jpg',description:'Bravaro Burger com carne de 170 g, batata frita de 150 g e Coca-Cola Original ou Zero de 350 ml.',hidden:true},
-{id:22,category:'individuais',name:'Combo Clássico',price:46.9,image:'/bravaro/imagens/bravaro-classico-800.jpg.jpeg',description:'Bravaro Clássico com carne de 170 g, batata frita de 150 g e Coca-Cola Original ou Zero de 350 ml.',photoOnly:true},
-{id:23,category:'individuais',name:'Combo Duplo Bacon',price:59.9,image:'/bravaro/imagens/bravaro-duplo-800-corrigido.jpg.jpeg',description:'Bravaro Duplo Burguer Bacon com dois hambúrgueres de 170 g cada, batata frita de 150 g e Coca-Cola Original ou Zero de 350 ml.',photoOnly:true}
+{id:22,category:'individuais',name:'Combo Clássico',price:46.9,image:'/bravaro/teste/imagens/combo-classico-800.jpg.jpeg',description:'Bravaro Clássico com carne de 170 g, batata frita de 150 g e Coca-Cola Original ou Zero de 350 ml.',photoOnly:true},
+{id:23,category:'individuais',name:'Combo Duplo Bacon',price:59.9,image:'/bravaro/teste/imagens/combo-duplo-bacon-800.jpg.jpeg',description:'Bravaro Duplo Burguer Bacon com dois hambúrgueres de 170 g cada, batata frita de 150 g e Coca-Cola Original ou Zero de 350 ml.',photoOnly:true}
 ];
-const adicionais=[{id:'carne',name:'Hambúrguer artesanal — 170 g',price:9.9,group:'extrasList'},{id:'queijo',name:'Mussarela — 1 fatia',price:2.9,group:'extrasList'},{id:'batata',name:'Batata frita — 150 g',price:9.9,group:'sidesList'},{id:'onion',name:'Onion Rings — 9 unidades',price:9.9,group:'sidesList'}];
+const adicionais=[{id:'carne',name:'Hambúrguer artesanal — 170 g',price:9.9,group:'extrasList'},{id:'queijo',name:'Mussarela',price:2.9,group:'extrasList'},{id:'batata',name:'Batata frita — 150 g',price:9.9,group:'sidesList'},{id:'onion',name:'Onion Rings — 9 unidades',price:9.9,group:'sidesList'}];
 const moeda=valor=>valor.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const carrinho=[];let selecionado=null;let quantidades={};let toastTimer;
 const $=id=>document.getElementById(id);
