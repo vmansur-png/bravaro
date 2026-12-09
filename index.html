@@ -22,6 +22,7 @@ const TELEFONE='5514998922331';
 const produtos=[
 {id:0,category:'combos',name:'Combo 2 Bravaro Clássicos',price:59.9,image:'/bravaro/imagens/combo-2-classicos-800.jpg.jpeg',description:'Dois Bravaro Clássicos com hambúrguer artesanal de 170 g, mussarela, bacon, alface americana, tomate, cebola e maionese da casa.'},
 {id:1,category:'combos',name:'Combo Dupla Perfeita',price:66.9,image:'/bravaro/imagens/combo-dupla-perfeita-800.jpg.jpeg',description:'1 Tradicional do Chef + 1 Bravaro Barbecue. Duas receitas diferentes em um só combo.'},
+{id:20,category:'lanches',name:'Bravaro Burger',price:19.9,image:'/bravaro/imagens/bravaro-burger.jpg',description:'Pão brioche tostado, maionese verde da casa, hambúrguer artesanal de 170 g e duas fatias de mussarela.'},
 {id:2,category:'lanches',name:'Bravaro Coalho',price:35.9,image:'/bravaro/imagens/bravaro-coalho-800.jpg.jpeg',description:'Pão brioche, maionese da casa, hambúrguer artesanal de 170 g, queijo coalho, mel, bacon, rúcula, tomate e cebola.'},
 {id:3,category:'lanches',name:'Bravaro Clássico',price:33.9,image:'/bravaro/imagens/bravaro-classico-800.jpg.jpeg',description:'Pão brioche, hambúrguer artesanal de 170 g, mussarela, bacon, alface americana, tomate, cebola e maionese da casa.'},
 {id:4,category:'lanches',name:'Bravaro Barbecue',price:36.9,image:'/bravaro/imagens/bravaro-barbecue-800.jpg.jpeg',description:'Pão de brioche, hambúrguer artesanal de 170 g, cheddar, bacon, anéis de cebola, molho barbecue e maionese da casa.'},
@@ -40,12 +41,11 @@ const produtos=[
 {id:17,category:'bebidas',name:'Coca-Cola Zero 2 L',price:16.5,image:'/bravaro/imagens/coca-cola-zero-2l-800.jpg.jpeg',description:'Refrigerante Coca-Cola Zero garrafa de 2 litros.'},
 {id:18,category:'bebidas',name:'Água Crystal',price:4,image:'/bravaro/imagens/agua-crystal-sem-gas-800.jpg.jpeg',description:'Água mineral Crystal, garrafa de 500 ml.'},
 {id:19,category:'bebidas',name:'Água Crystal com Gás',price:5,image:'/bravaro/imagens/agua-crystal-com-gas-800.jpg.jpeg',description:'Água mineral Crystal com gás, garrafa de 500 ml.'},
-{id:20,category:'lanches',name:'Bravaro Burger',price:19.9,image:'/bravaro/imagens/bravaro-burger.jpg',description:'Pão brioche tostado, maionese verde da casa, hambúrguer artesanal de 170 g e duas fatias de mussarela.'},
 {id:21,category:'individuais',name:'Combo Bravaro Burger',price:32.9,image:'/bravaro/imagens/combo-bravaro-burger.jpg',description:'Bravaro Burger com carne de 170 g, batata frita de 150 g e Coca-Cola Original ou Zero de 350 ml.'},
 {id:22,category:'individuais',name:'Combo Clássico',price:46.9,image:'/bravaro/imagens/combo-classico-800.jpg.jpeg',description:'Bravaro Clássico com carne de 170 g, batata frita de 150 g e Coca-Cola Original ou Zero de 350 ml.',photoOnly:true},
 {id:23,category:'individuais',name:'Combo Duplo Bacon',price:59.9,image:'/bravaro/imagens/combo-duplo-bacon-800.jpg.jpeg',description:'Bravaro Duplo Burguer Bacon com dois hambúrgueres de 170 g cada, batata frita de 150 g e Coca-Cola Original ou Zero de 350 ml.',photoOnly:true}
 ];
-const adicionais=[{id:'carne',name:'Hambúrguer artesanal — 170 g',price:11,group:'extrasList'},{id:'queijo',name:'Mussarela',price:2.9,group:'extrasList'},{id:'batata',name:'Batata frita — 150 g',price:9.9,group:'sidesList'},{id:'onion',name:'Onion Rings — 9 unidades',price:9.9,group:'sidesList'}];
+const adicionais=[{id:'carne',name:'Hambúrguer artesanal — 170 g',price:11,group:'extrasList'},{id:'queijo',name:'Mussarela',price:2.9,group:'extrasList'},{id:'cheddar',name:'Cheddar',price:5,group:'extrasList'},{id:'bacon',name:'Bacon — 2 fatias',price:5,group:'extrasList'},{id:'salada',name:'Salada — alface, tomate e cebola roxa',price:5,group:'extrasList'},{id:'batata',name:'Batata frita — 150 g',price:9.9,group:'sidesList'},{id:'onion',name:'Onion Rings — 9 unidades',price:9.9,group:'sidesList'}];
 const moeda=valor=>valor.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const carrinho=[];let selecionado=null;let quantidades={};let toastTimer;
 const $=id=>document.getElementById(id);
@@ -59,7 +59,7 @@ produtos.filter(p=>!p.hidden).forEach(p=>{
  const nome=document.createElement('span');nome.className='product-name';nome.textContent=p.name;
  const preco=document.createElement('span');preco.className='product-price';preco.textContent=moeda(p.price);
  const hint=document.createElement('span');hint.className='product-hint';hint.textContent=p.photoOnly?'Foto do hambúrguer · Ver combo ›':'Toque para ver detalhes ›';
- body.append(nome,preco,hint);card.append(img,body);card.addEventListener('click',()=>mostrarProduto(p.id));document.querySelector('[data-category="'+p.category+'"]').append(card);
+if(p.id===20){const selo=document.createElement('span');selo.textContent='LANÇAMENTO';selo.style.cssText='position:absolute;top:10px;left:10px;background:#dc2626;color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:800;z-index:2;';card.style.position='relative';card.append(selo);}body.append(nome,preco,hint);card.append(img,body);card.addEventListener('click',()=>mostrarProduto(p.id));document.querySelector('[data-category="'+p.category+'"]').append(card);
 });
 function extrasSelecionados(){return selecionado?adicionais.filter(a=>(selecionado.category==='lanches'||a.group==='sidesList')&&quantidades[a.id]>0).map(a=>({nome:a.name,qtd:quantidades[a.id],preco:a.price})):[]}
 function bebidaSelecionada(){return selecionado?.category==='individuais'?(document.querySelector('input[name="drink"]:checked')?.value||''):''}
