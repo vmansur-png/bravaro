@@ -66,7 +66,7 @@ if(p.id===30){card.style.cssText='grid-column:1/-1;background:#191714;border:1px
 if(p.id===20){const selo=document.createElement('span');selo.textContent='LANÇAMENTO';selo.style.cssText='position:absolute;top:10px;left:10px;background:#dc2626;color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:800;z-index:2;';card.style.position='relative';card.append(selo);}body.append(nome,preco,hint);card.append(img,body);card.addEventListener('click',()=>mostrarProduto(p.id));document.querySelector('[data-category="'+p.category+'"]').append(card);
 });
 function extrasSelecionados(){if(selecionado?.id===30)return INGREDIENTES.flatMap(g=>g.itens).filter(a=>quantidades[a.id]>0).map(a=>({nome:a.name,qtd:quantidades[a.id],preco:a.price}));return selecionado?adicionais.filter(a=>(selecionado.category==='lanches'||a.group==='sidesList')&&quantidades[a.id]>0).map(a=>({nome:a.name,qtd:quantidades[a.id],preco:a.price})):[]}
-const COM_MAIONESE=new Set([0,1,2,3,4,5,6,8,20,21,22,23,30]);
+const COM_MAIONESE=new Set([0,1,2,3,4,5,6,7,8,20,21,22,23,30]);
 function maioneseSelecionada(){return selecionado&&COM_MAIONESE.has(selecionado.id)?(document.querySelector('input[name="mayo"]:checked')?.value||''):''}
 function bebidaSelecionada(){return selecionado?.category==='individuais'?(document.querySelector('input[name="drink"]:checked')?.value||''):''}
 function totalProduto(){return (Math.round(selecionado.price*100)+extrasSelecionados().reduce((s,a)=>s+Math.round(a.preco*100)*a.qtd,0))/100}
